@@ -148,7 +148,7 @@ def stats_of(frame, w=None):
     return np.array([k_hi, f_cls, k_lo, 0.5 * (k_lo + k_hi), sd, dec])
 
 
-NAMES = ("kappa_hi", "f_cls", "kappa_lo", "kappa", "sd_sfsm", "decisive")
+NAMES = ("khaut", "fcls", "kbas", "kmoy", "sdsfsm", "decisif")
 subsets = {"tout": s, **{f"z_{t}": s[s.ztier.eq(t)] for t in ("bas", "milieu", "haut")}}
 if "in_window" in s and "sample" in s:
     subsets["fenetre"] = s[s.in_window.astype(bool) & s["sample"].isin(["CG4", "Control4C"])]
@@ -166,7 +166,7 @@ for tag, frame in subsets.items():
     print(f"[{tag:8s}] n = {len(frame):4d} : " + " ; ".join(
         f"{nm} {e:.3f} [{a:.3f}, {b:.3f}]" for nm, e, a, b in zip(NAMES, est, lo, hi)))
     for nm, e, a, b in zip(NAMES, est, lo, hi):
-        if nm in ("f_cls", "decisive"):
+        if nm in ("fcls", "decisif"):
             VALUES.add_percent(f"t6k_{tag}_{nm}", e, 0)
         else:
             VALUES.add_estimate(f"t6k_{tag}_{nm}", e, a, b, 3)
