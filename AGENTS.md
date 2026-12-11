@@ -78,8 +78,10 @@ test script in `brainstorm/<agent>_tests/`.
 
 ## Git and sharing
 
-- Commit or push only when Matthieu asks. CG_4 is a local git repository (branch
-  `main`, first commit on 11 December 2026) with no remote yet.
+- Commit or push only when Matthieu asks. CG_4 is a public git repository,
+  <https://github.com/MatthieuTricottet/CG_4> (branch `main`, first commit on
+  11 December 2026). Anything committed and pushed is public, including the
+  pre-registration draft before its deposit.
 - Registration dates count from commits: commit a registry entry before running
   the analysis, then commit the results and record their commit hash in a
   follow-up "Record commit <hash> for R4-AAAA-NN" commit, as in CG_3.

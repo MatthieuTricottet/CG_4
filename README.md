@@ -12,7 +12,8 @@ of ordinary group cores (Control4C), with GAMA as the calibration survey.
 listed in its § 13. It has not been deposited. Until it is, **no DESI galaxy
 measurement may be downloaded or looked at** (see [`AGENTS.md`](AGENTS.md)).
 
-This directory was split from [CG_3](https://github.com/MatthieuTricottet/CG_3)
+Repository: <https://github.com/MatthieuTricottet/CG_4>. It was split from
+[CG_3](https://github.com/MatthieuTricottet/CG_3)
 (Paper III) on 11 December 2026. CG_3 commit `2f1dce9` holds the last state in which
 both papers shared one repository.
 
