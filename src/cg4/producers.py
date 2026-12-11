@@ -56,6 +56,11 @@ PRODUCERS: tuple[Producer, ...] = (
     Producer("claude_tour5_test_iv_puissance", "claude", paths.DESIGN_DIR / "tour5_test_iv_puissance.py",
              inputs=(cg3.WP0_GALAXIES_MASTER, paths.VALUES_DIR / "claude_centroid_dn4000.tex"),
              description="Round 5: fibre apertures and power of tests (i)-(iv) with test (iv) weighted."),
+    Producer("claude_tour6_kappa_sfsm", "claude", paths.DESIGN_DIR / "tour6_kappa_sfsm.py",
+             inputs=(cg3.PARENT_SATELLITES, cg3.WP0_FETCHED / "gz_desi.tsv",
+                     cg3.PROJECT_ROOT / "paper" / "values" / "gemini_desi_baselines.tex",
+                     paths.VALUES_DIR / "claude_centroid_dn4000.tex"),
+             description="R4-2026-03: SFSM scale kappa and continuous EMI and power of tests (i) and (ii)."),
 )
 
 
