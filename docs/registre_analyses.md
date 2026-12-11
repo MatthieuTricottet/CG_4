@@ -76,6 +76,24 @@ Conclusion selon la règle inscrite : ces valeurs remplacent les valeurs proviso
 
 **Provenance.** Inscription et résultats commités ensemble dans CG_3 en `2f1dce9` (avant la séparation des dépôts) ; pas de commit intermédiaire entre inscription et calcul. Transférée dans CG_4 le 11 décembre 2026 ; le producteur `claude_centroid_dn4000` y redonne exactement les mêmes valeurs (`python -m cg4`).
 
+### R4-2026-03 : échelle κ du score lisse GZ DESI (`SFSM`) pour les EMI continues des tests (i) et (ii)
+
+- **Inscrite le :** 2026-12-11, par Claude à la demande de Matthieu (commit <hash>).
+- **Contexte :** le 11 décembre 2026, Matthieu a retenu le score lisse moyen `SFSM` comme réponse des tests (i) et (ii), au lieu de la classe lisse ≥ 0,8, avant tout calcul de κ. Motifs : la coupe binaire écarte 80 % des satellites et conditionne sur la netteté de l'image ; la puissance du § 12 du brouillon v0.6 utilisait l'erreur type de GZ1, pas celle de GZ DESI binaire (section 1 du rapport de `claude_tour6_kappa_sfsm`, sans κ). Le continu ne l'emporte en puissance que si κ > 0,18 pour (i) et κ > 0,30 pour (ii).
+- **Statut :** préparatoire (étalonnage de conception), sans étiquette CG4 ni Control4C, aucun contraste entre bras. SDSS gelé, $z\le0{,}0452$ : aucune donnée DESI du volume aveugle. Trois estimations prévues (κ_haut, f_cls, κ_bas), aucune variante.
+- **Question :** de combien le `SFSM` moyen d'une population de satellites varie-t-il quand sa fraction de galaxies précoces varie d'un point ? κ convertit les EMI binaires (+5 et +8 points) en EMI de score moyen.
+- **Échantillon :** tous les satellites du parent SDSS (`PARENT_SATELLITES` de CG_3, BGG exclues), $M_r\le-19{,}31$, appariés à GZ DESI à moins de 3″ (même appariement que R-2026-18), bras réunis et étiquettes non lues. Rapport secondaire sur les seuls satellites de la fenêtre 94–219 kpc, bras réunis.
+- **Mesures :** `SFSM` (fraction prédite *smooth*) ; classe GZ1 `es_label` (E, S, sinon non classé).
+  1. κ_haut = ⟨SFSM⟩(GZ1 E) − ⟨SFSM⟩(GZ1 S), parmi les satellites classés par GZ1.
+  2. f_cls = part des satellites appariés classés E ou S par GZ1.
+  3. κ_bas = f_cls × κ_haut, qui suppose que les satellites non classés par GZ1 ne portent aucune information morphologique dans `SFSM`.
+  Le κ vrai se situe entre κ_bas et κ_haut. **κ retenu = (κ_bas + κ_haut)/2**, calculé dans le tiers supérieur en $z$ des satellites (le plus proche du volume DESI). Rapportés aussi sur tout l'échantillon et par tiers de $z$, avec la pente de κ_haut en $z$ : l'écart-type de `SFSM` et la part de satellites décisifs (≥ 0,8 d'un côté), descriptifs pour la projection à DESI.
+- **Inférence :** bootstrap des hôtes physiques Lim (`Group`), 3 999 tirages, graine 20261211, IC percentiles bilatéraux à 95 %.
+- **Contrôle positif :** P(SFSM ≥ 0,8 | GZ1 E) doit reproduire celle du pont de R-2026-18 (93,8 %) sur les satellites décisifs, et l'IC de κ_haut doit exclure zéro.
+- **Règle de décision :** EMI continues = 5 κ points de `SFSM` pour (i) et 8 κ pour (ii), κ arrondi à 0,01, avec erreurs types cibles et puissance recalculées par `claude_tour6_kappa_sfsm`, sur les erreurs types SDSS de R-2026-18. Si κ retenu < 0,18, ou < 0,30 pour (ii), le choix de la réponse de ce test revient à Matthieu et Gary. Leur décision sera datée dans le journal du brouillon, avec la mention qu'elle suit cette calibration. La puissance est aussi rapportée sous κ_bas et κ_haut.
+- **Producteur :** `claude_tour6_kappa_sfsm` (`design/tour6_kappa_sfsm.py`) ; clés `t6k_`.
+- **Exécutée le :** —
+
 ## Brouillons à valider et dater (Matthieu)
 
 Ce brouillon vient du registre de CG_3. Il ne compte comme inscrit qu'une fois
