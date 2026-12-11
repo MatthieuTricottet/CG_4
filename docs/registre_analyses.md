@@ -1,0 +1,94 @@
+# Registre des analyses du Papier IV
+
+Même règle que dans CG_3 : toute nouvelle analyse est inscrite ici (question,
+spécification, auteur, date) **avant** d'être lancée. Le registre est versionné :
+la date d'une inscription est celle du commit qui l'ajoute (CG_4 est sous git
+depuis le 11 décembre 2026).
+
+Une entrée inscrite ne se modifie plus. Un changement de spécification fait
+l'objet d'une nouvelle entrée qui renvoie à l'ancienne et en donne la raison.
+
+## Numérotation
+
+- Les nouvelles entrées de CG_4 portent le préfixe **R4-** : R4-AAAA-NN, à partir de
+  R4-2026-01. CG_3 continue sa propre série R-AAAA-NN pour le Papier III ; les deux
+  séries ne se mélangent pas.
+- Les deux entrées reprises de CG_3 gardent leur numéro (R-2026-27, brouillon
+  R-2026-01). Elles sont recopiées mot pour mot ; seuls les liens ont été adaptés
+  aux nouveaux emplacements. Leur texte d'origine est au commit `2f1dce9` du
+  [registre de CG_3](https://github.com/MatthieuTricottet/CG_3/blob/main/docs/registre_analyses.md), qui garde à leur place une
+  ligne de renvoi.
+
+## Entrées de CG_3 utiles au Papier IV, restées dans CG_3
+
+Ces analyses alimentent le manuscrit du Papier III ou portent sur ses données :
+elles restent dans le [registre de CG_3](https://github.com/MatthieuTricottet/CG_3/blob/main/docs/registre_analyses.md), avec leurs
+producteurs.
+
+| Entrée | Contenu | Producteur (CG_3) |
+|---|---|---|
+| R-2026-02 → R-2026-18 | références SDSS sous les définitions transportables à DESI (Table 6 retirée de l'article III, reprise au § 2 du brouillon) | `gemini_desi_baselines` |
+| R-2026-21 | 22 cœurs disqualifiés seulement par un voisin externe | `gemini_external_isolation` |
+| R-2026-24, R-2026-25 | $b/a$ des satellites en fonction de $R_e$ et de la distance (aucune différence entre bras) | `claude_size_shape`, `claude_shape_distance` |
+| R-2026-26 | sSFR en fonction de la distance à la BGG et à l'isobarycentre : indice qui motive le test (iv) | `claude_ssfr_relations` |
+| tour 4 du brainstorm | catalogue DESI DR1 de Callen et al. : effectifs, puissance, plan séquentiel (cité par la conclusion du Papier III) | `claude_tour4_callen_desi` |
+
+## Modèle d'entrée
+
+```markdown
+### R4-AAAA-NN : titre court
+
+- **Inscrite le :** AAAA-MM-JJ, par <auteur> (commit <hash>)
+- **Statut :** confirmatoire | exploratoire | préparatoire ; nombre de variantes prévues : <n>
+- **Question :** <une phrase>
+- **Échantillon :** <relevé, coupes, fenêtre, nombre attendu>
+- **Mesure :** <variable de sortie, définition exacte, source>
+- **Contraste et covariables :** <estimateur, ajustements, appariement>
+- **Inférence :** <bootstrap par hôte, test, niveau, unilatéral ou non>
+- **Contrôle positif :** <comment la sensibilité de la mesure est démontrée>
+- **Règle de décision :** <ce que l'on conclut selon le résultat>
+- **Producteur :** <nom dans cg4.producers> ; clés : <préfixe des \val>
+- **Exécutée le :** AAAA-MM-JJ (commit <hash>) ; résultat : <clés ou résumé>
+```
+
+## Entrées
+
+### R-2026-27 — Référence SDSS du test (iv) proposé pour le Papier IV : gradient de $D_n4000$ vers l'isobarycentre, CG4 et Control4C
+
+- **Inscription.** 11 décembre 2026, Claude à la demande de Matthieu, **avant tout calcul** de $D_n4000$ en fonction de la distance par bras. Elle prépare le test (iv) du [brouillon de pré-enregistrement du Papier IV](preenregistrement_papier_IV_brouillon.md) (v0.3, §§ 3, 9 et 12). Résultats déjà connus : R-2026-26 sur les mêmes cœurs, en $\log{\rm sSFR}$ MPA–JHU. Le gradient vers l'isobarycentre y vaut $+0{,}66\,[+0{,}10,\,+1{,}19]$ dex par dex chez les CG4 et $+0{,}15\,[-0{,}08,\,+0{,}38]$ chez les Control4C (différence $+0{,}51\,[-0{,}10,\,+1{,}08]$). Vers la BGG, il vaut $+0{,}68$ et $+0{,}51$. Dans le registre, le $D_n4000$ n'a servi jusqu'ici que comme classe ($\ge 1{,}6$), dans R-2026-09 et R-2026-18. Avant l'inscription, seuls les effectifs ci-dessous ont été comptés.
+- **Statut.** Étalonnage de conception pour le Papier IV, sans revendication. Ce n'est pas une réplication de R-2026-26 : les galaxies sont les mêmes, et le sSFR MPA–JHU des éteints est tiré en grande partie du $D_n4000$. Deux estimations prévues, aucune variante.
+- **Questions.** (a) Dans la fenêtre, quel est le gradient de $D_n4000$ des satellites avec la distance à la BGG, commun aux deux bras ? Sa moitié fixe l'effet minimal d'intérêt (EMI) du test (iv). (b) Que vaut en $D_n4000$ le contraste du test (iv), et avec quelle erreur type ?
+- **Échantillon.** Satellites des cœurs exacts CG4 et Control4C de la fenêtre 94–219 kpc, BGG exclue. Ils doivent avoir un $D_n4000$ valide (critère `dn4000_valid` d'`analyses/structure_isolation.py` : $0{,}5<D_n4000<4$, erreur positive) et des covariables finies, sans exigence de sSFR ni de forme. Soit 108 satellites de 38 cœurs CG4 et 574 satellites de 204 cœurs Control4C, comptés à l'inscription. Ce sont 8 Control4C de plus que dans la question 2 de R-2026-26, faute de sSFR valide pour ceux-là.
+- **Mesures.** $y$ = `d4000_n` MPA–JHU, mesuré dans la fibre de 3″ (1,6 à 2,7 kpc de diamètre pour 80 % des satellites de la fenêtre, comme la fibre DESI dans le volume du Papier IV). $R_{\rm BGG}$ et $R_{\rm cen}$ comme dans R-2026-25 (isobarycentre du quartet, kpc à $z_q$), $x=\log_{10}\max(R,1\,{\rm kpc})$ centré sur sa médiane, deux bras réunis.
+- **Modèles.** Covariables de R-2026-25 : $\log\langle R_{ij}\rangle$, $\log M_\star$, $\log N_{\rm elig}$, $\log M_{180}$, $z$.
+  1. (a) OLS $y=\beta_0+\beta_1\,\mathrm{CG}+\beta_2\,x_{\rm BGG}$ + covariables. Gradient commun : $\beta_2$, en $D_n4000$ par dex. EMI de (iv) $=\tfrac12|\beta_2|$.
+  2. (b) Même forme que R-2026-26 (2a) : $y=\beta_0+\beta_1\,\mathrm{CG}+\beta_2\,x_{\rm cen}+\beta_3\,\mathrm{CG}\,x_{\rm cen}$ + covariables. Estimation : $\beta_3$, différence CG4 − Control4C de la pente de $D_n4000$ par dex de $R_{\rm cen}$. Le sens de l'indice SDSS correspond à $\beta_3<0$ : le $D_n4000$ croît plus vite vers l'isobarycentre dans les CG4. Rapportés sans test : les pentes par bras, $\beta_1$, l'écart-type bootstrap de $\beta_3$ et l'écart minimal détectable (2,8 fois cet écart-type).
+- **Inférence.** Bootstrap conjoint des hôtes physiques Lim (3 999 tirages, graine `20261211`), mêmes tirages pour les deux estimations, IC percentiles bilatéraux à 95 %.
+- **Contrôle positif.** Sur tous les satellites du parent à $D_n4000$ valide et covariables finies (2 150), la pente de $D_n4000$ en $\log\max(R_{\rm BGG},1\,{\rm kpc})$, aux mêmes covariables, doit être négative : satellites plus âgés près de la BGG, comme la fraction d'éteints de R-2026-26. Si ce contrôle échoue, ou si l'IC de $\beta_2$ en (a) inclut zéro, l'EMI ne s'ancre pas sur (a). Il vaut alors 0,27 dex par dex, l'EMI provisoire en $\log{\rm sSFR}$, multiplié par la valeur absolue de la pente OLS de $D_n4000$ en $\log{\rm sSFR}$ chez les satellites de l'échantillon à sSFR valide. Cette pente n'est calculée que dans ce cas.
+- **Usage et règle de décision.** L'EMI issu de (a) et l'écart-type bootstrap de $\beta_3$ remplacent les valeurs provisoires des §§ 3 et 12 du brouillon. Le producteur `claude_tour5_test_iv_puissance` les lit pour recalculer la puissance. Le contraste (b) est rapporté au § 2 du brouillon, comme l'indice de R-2026-26, sans valeur de test. Le maintien de (iv) et le choix de sa réponse ($D_n4000$ ou $\log{\rm sSFR}$ CIGALE, § 6 du brouillon) ne dépendent pas de (b). Une décision prise après lecture est datée et motivée dans le journal du brouillon, qui précise qu'elle a été prise après R-2026-27. Le manuscrit du Papier III n'est pas modifié.
+- **Producteur.** `claude_centroid_dn4000` (`analyses/centroid_dn4000.py`) ; clés `cdn_`.
+
+**Exécution R-2026-27, 11 décembre 2026.** Rapport [`analyses/centroid_dn4000.txt`](../analyses/centroid_dn4000.txt) ; puissance recalculée dans [`design/tour5_test_iv_puissance.txt`](../design/tour5_test_iv_puissance.txt). Effectifs conformes à l'inscription : 108 satellites de 38 cœurs CG4 et 574 satellites de 204 cœurs Control4C. $D_n4000$ médian : 1,69 et 1,71. Contrôle positif passé : sur les 2 150 satellites du parent, la pente vaut $-0{,}102\,[-0{,}130,\,-0{,}074]$ par dex de $R_{\rm BGG}$, soit des satellites plus âgés près de la BGG.
+*(a) Gradient commun vers la BGG :* $-0{,}147\,[-0{,}197,\,-0{,}097]$ par dex dans la fenêtre. L'EMI de (iv) s'ancre donc sur (a) : **0,074 en $D_n4000$ par dex**.
+*(b) Contraste de (iv) :* $\beta_3=-0{,}092\,[-0{,}260,\,+0{,}093]$ par dex de $R_{\rm cen}$. Écart-type bootstrap 0,090, écart minimal détectable 0,25. Pentes : Control4C $-0{,}059\,[-0{,}132,\,+0{,}006]$, CG4 $-0{,}152\,[-0{,}307,\,+0{,}021]$. Aucun tirage singulier. Le signe est celui de l'indice en sSFR de R-2026-26, mais le rapport à l'écart-type tombe de 1,7 à 1,0.
+*Puissance recalculée (cupcake sur les effectifs DESI) :* avec le poids 0,1 et les frontières HSD, 1 %, 8 % et 47 % à l'EMI en DR1, DR2 et au relevé final. Elle est de 14 % si l'effet vrai vaut la moitié de l'estimation SDSS (0,046), et de 74 % s'il la vaut entière (0,092). À poids 0,25, ces chiffres deviennent 59 %, 21 % et 83 %. À $R_{\rm BGG}$ fixé, la puissance à l'EMI tombe à 23 %.
+Conclusion selon la règle inscrite : ces valeurs remplacent les valeurs provisoires des §§ 3 et 12 du brouillon du Papier IV. Le contraste (b) est rapporté au § 2 sans valeur de test. Le maintien de (iv) et le choix de sa réponse restent à décider par Matthieu et Gary. Toute décision prise désormais l'est après lecture de R-2026-27 et sera notée comme telle dans le journal du brouillon. Aucun écart à l'inscription.
+
+**Provenance.** Inscription et résultats commités ensemble dans CG_3 en `2f1dce9` (avant la séparation des dépôts) ; pas de commit intermédiaire entre inscription et calcul. Transférée dans CG_4 le 11 décembre 2026 ; le producteur `claude_centroid_dn4000` y redonne exactement les mêmes valeurs (`python -m cg4`).
+
+## Brouillons à valider et dater (Matthieu)
+
+Ce brouillon vient du registre de CG_3. Il ne compte comme inscrit qu'une fois
+complété, daté et commité ; il prendra alors un numéro R4-.
+
+#### R-2026-01 : décompte aveugle des quartets DESI DR1
+
+- **Statut :** préparatoire, autorisé avant le dépôt du pré-enregistrement du papier IV.
+- **Question :** combien de CG4 utilisables DESI DR1 apporte-t-il dans la fenêtre commune ?
+- **Échantillon :** tables de groupes seules de Callen et al. (2026, `Δm3` et `Δm3-o`)
+  et catalogue d'hôtes BGS DR1 ; aucune propriété de galaxie (règle 5).
+- **Mesure :** décomptes successifs : N = 4 ; quatre spectres ; coupe BGG harmonisée
+  ($M_r - 5\log h \le -20{,}97$) ; $0{,}0452 < z_{\rm BGG} \le 0{,}0969$ ;
+  fenêtre 94–219 kpc ; `COV_FLAG = H` ; recouvrement des masques et disque
+  d'isolement $3\theta_G$.
+- **À compléter :** inférence, producteur, règle de décision.
