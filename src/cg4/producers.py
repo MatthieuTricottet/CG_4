@@ -63,6 +63,11 @@ PRODUCERS: tuple[Producer, ...] = (
                      paths.VALUES_DIR / "claude_centroid_dn4000.tex"),
              description="R4-2026-01: Monte-Carlo validation of the sequential plan (family-wise error, "
                          "power, stopping by release)."),
+    Producer("claude_tour6_kappa_sfsm", "claude", paths.DESIGN_DIR / "tour6_kappa_sfsm.py",
+             inputs=(cg3.PARENT_SATELLITES, cg3.WP0_FETCHED / "gz_desi.tsv",
+                     cg3.PROJECT_ROOT / "paper" / "values" / "gemini_desi_baselines.tex",
+                     paths.VALUES_DIR / "claude_centroid_dn4000.tex"),
+             description="R4-2026-03: SFSM scale kappa and continuous EMI and power of tests (i) and (ii)."),
 )
 
 
