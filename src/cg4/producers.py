@@ -56,6 +56,13 @@ PRODUCERS: tuple[Producer, ...] = (
     Producer("claude_tour5_test_iv_puissance", "claude", paths.DESIGN_DIR / "tour5_test_iv_puissance.py",
              inputs=(cg3.WP0_GALAXIES_MASTER, paths.VALUES_DIR / "claude_centroid_dn4000.tex"),
              description="Round 5: fibre apertures and power of tests (i)-(iv) with test (iv) weighted."),
+    # Reads the tour 4, tour 5 and R-2026-27 fragments, so it runs after them. No data.
+    Producer("claude_tour6_validation_sequentielle", "claude", paths.DESIGN_DIR / "tour6_validation_sequentielle.py",
+             inputs=(paths.VALUES_DIR / "claude_tour4_preenregistrement_plan.tex",
+                     paths.VALUES_DIR / "claude_tour5_test_iv_puissance.tex",
+                     paths.VALUES_DIR / "claude_centroid_dn4000.tex"),
+             description="R4-2026-01: Monte-Carlo validation of the sequential plan (family-wise error, "
+                         "power, stopping by release)."),
 )
 
 

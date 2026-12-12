@@ -1,0 +1,85 @@
+========================================================================================================
+0. Hypothèses et contrôle positif des frontières
+========================================================================================================
+Effectifs (cupcake) : CG4 80/200/440, cœurs externe seul 45/112/250 ; effectif à I_max : 486 / 224 / 682 / 755
+  (i  ) I_k/I_max attendu = 0.165 / 0.412 / 0.906 ; t_k = 0.165 / 0.412 / 1.000 ; θ = EMI/SE_max = 3.236
+  (ii ) I_k/I_max attendu = 0.201 / 0.501 / 1.117 ; t_k = 0.201 / 0.501 / 1.000 ; θ = EMI/SE_max = 3.236
+  (iii) I_k/I_max attendu = 0.117 / 0.293 / 0.645 ; t_k = 0.117 / 0.293 / 1.000 ; θ = EMI/SE_max = 3.236
+  (iv ) I_k/I_max attendu = 0.106 / 0.265 / 0.583 ; t_k = 0.106 / 0.265 / 1.000 ; θ = EMI/SE_max = 3.649
+Frontières HSD γ = −2, α/3, t = 0.17/0.45/1.00 : 3.275 / 2.976 / 2.458  (tour 4 : 3.275 / 2.976 / 2.457)
+Test (iv) seul au niveau α × 0,1 = 0.25 % : frontières 3.74 / 3.55 / 2.83 ; risque simulé 0.26 % [0.24 ; 0.29]
+Poids de Holm après rejets (redistribution égale, indépendants de l'ordre) : vérifié sur les 16 ensembles.
+
+========================================================================================================
+1. Couche A — statistiques canoniques, corrélation ρ entre tests, 200 000 tirages par configuration
+========================================================================================================
+  (i  ) frontières au poids initial : 3.32 / 3.06 / 2.49  (corrélations tirées de t_k : 3.32 / 3.06 / 2.49)
+  (ii ) frontières au poids initial : 3.25 / 2.96 / 2.51  (corrélations tirées de t_k : 3.25 / 2.96 / 2.51)
+  (iii) frontières au poids initial : 3.42 / 3.21 / 2.46  (corrélations tirées de t_k : 3.42 / 3.21 / 2.47)
+  (iv ) frontières au poids initial : 3.74 / 3.55 / 2.83  (corrélations tirées de t_k : 3.74 / 3.55 / 2.84)
+ρ = 0.0, nul global :
+    règle proposée, futilité ignorée                 risque familial 2.49 % [2.43 ; 2.56]
+    règle proposée, futilité appliquée               risque familial 2.49 % [2.42 ; 2.56]
+    variante (a) : corrélations de t_k               risque familial 2.48 % [2.42 ; 2.55]
+    variante (b) : α des tests futiles redistribué   risque familial 3.10 % [3.02 ; 3.17]
+    nuls partiels (28 configurations, 100 000 tirages) : risque familial maximal 2.56 % [2.46 ; 2.66], effets réels (ii) à 3 × EMI ; variante (b) : maximum 3.12 %
+ρ = 0.3, nul global :
+    règle proposée, futilité ignorée                 risque familial 2.35 % [2.29 ; 2.42]
+    règle proposée, futilité appliquée               risque familial 2.35 % [2.29 ; 2.42]
+    variante (a) : corrélations de t_k               risque familial 2.34 % [2.27 ; 2.41]
+    variante (b) : α des tests futiles redistribué   risque familial 2.67 % [2.60 ; 2.74]
+    nuls partiels (28 configurations, 100 000 tirages) : risque familial maximal 2.55 % [2.45 ; 2.65], effets réels (i+ii+iv) à 3 × EMI ; variante (b) : maximum 2.75 %
+ρ = 0.6, nul global :
+    règle proposée, futilité ignorée                 risque familial 2.06 % [2.00 ; 2.12]
+    règle proposée, futilité appliquée               risque familial 2.06 % [2.00 ; 2.12]
+    variante (a) : corrélations de t_k               risque familial 2.05 % [1.99 ; 2.11]
+    variante (b) : α des tests futiles redistribué   risque familial 2.18 % [2.12 ; 2.25]
+    nuls partiels (28 configurations, 100 000 tirages) : risque familial maximal 2.56 % [2.46 ; 2.66], effets réels (i+iii+iv) à 3 × EMI ; variante (b) : maximum 2.56 %
+
+Tous les effets à l'EMI, ρ = 0,3 (futilité appliquée ; entre parenthèses sans futilité) :
+  (i  ) rejet à DR1 / DR2 / final : 2.3 % / 16.0 % / 61.3 % ; puissance 79.6 % (79.6 %) ; arrêt futilité DR1 / DR2 : 0.0 % / 0.4 %
+  (ii ) rejet à DR1 / DR2 / final : 3.7 % / 23.3 % / 59.3 % ; puissance 86.3 % (86.5 %) ; arrêt futilité DR1 / DR2 : 0.0 % / 1.1 %
+  (iii) rejet à DR1 / DR2 / final : 1.1 % / 7.7 % / 58.1 % ; puissance 66.9 % (66.9 %) ; arrêt futilité DR1 / DR2 : 0.0 % / 0.0 %
+  (iv ) rejet à DR1 / DR2 / final : 0.7 % / 6.6 % / 62.0 % ; puissance 69.3 % (69.3 %) ; arrêt futilité DR1 / DR2 : 0.0 % / 0.0 %
+  au moins un rejet : 95.6 %
+Nul global, ρ = 0,3 : arrêt pour futilité à DR1 / DR2 par test : (i) 0 % / 27 % | (ii) 0 % / 49 % | (iii) 0 % / 5 % | (iv) 0 % / 3 %
+
+========================================================================================================
+2. Couche B — hôtes simulés réobservés (cupcake), estimateurs simplifiés, information estimée
+========================================================================================================
+Fenêtre : 2802 hôtes, part CG4 0.157 (R-2026-27), entrée DR1/DR2/final 0.18/0.27/0.55 ; (ii) : 6250 cœurs parents, externe seul 0.04, interne seul 0.5 ; bascule CG4 → Control4C à la reconstruction 0.3 ; remesure D_n4000 σ = 0.07
+Pilote (300 tirages, nul) : SE finale moyenne 0.02158 / 0.02949 / 0.01032 / 0.02616 ; EMI en unités jouets 0.06648 / 0.1009 / 0.02683 / 0.07285
+  I_k/I_max moyen du pilote : (i) 0.165/0.411/0.909 | (ii) 0.205/0.510/1.121 | (iii) 0.119/0.296/0.647 | (iv) 0.110/0.268/0.586  (plan : 0.165/0.412/0.906 | 0.201/0.501/1.117 | 0.117/0.293/0.645 | 0.106/0.265/0.583)
+Les z simulés ont un léger excès de queue aux petits effectifs (DR1). Variante « Student », ajoutée après le premier passage et non inscrite : z ramené à l'échelle normale par une loi de Student.
+  Corrélation DR2–final des z sous le nul (simulée / brownienne attendue) : (i) 0.64/0.67 | (ii) 0.61/0.67 | (iii) 0.45/0.68 | (iv) 0.57/0.68
+  Corrélation entre tests au relevé final : (i)–(iii) -0.00, (i)–(iv) 0.00, (iii)–(iv) 0.01, (i)–(ii) 0.01
+  Écart-type des z sous le nul, DR1 / DR2 / final : (i) 1.018/1.007/1.001 | (ii) 1.020/1.017/1.010 | (iii) 1.026/1.005/0.998 | (iv) 1.021/1.002/1.007
+  Degrés de liberté médians de la référence de Student, DR1 / DR2 / final : (i) 79/199/439 | (ii) 45/115/254 | (iii) 79/199/439 | (iv) 79/199/439
+  nul global, p_rec = (0.2, 0.1) (12000 tirages)                 risque familial 2.88 % [2.59 ; 3.19] ; avec futilité 2.86 %
+      même chose, variante Student                               risque familial 2.68 % [2.41 ; 2.99] ; avec futilité 2.67 %
+      baisse d'information entre parutions : 0.00 % / 0.00 % / 0.00 % / 0.00 % ; t_k plafonné à 1 avant A3 : 0.00 % / 0.00 % / 0.00 % / 0.00 %
+      risque de chaque test seul, sans recyclage (nominal 0.75 / 0.75 / 0.75 / 0.25 %) : normal 0.73 / 1.03 / 0.91 / 0.22 ; Student 0.71 / 0.91 / 0.87 / 0.22 %
+      diagnostic : z browniens exacts, mêmes informations (36000) risque familial 2.38 % [2.23 ; 2.54] ; avec futilité 2.38 %
+      P(z > 3,2) simulée / normale, DR1 / DR2 / final : (i) 1.33/1.33/1.21 | (ii) 2.18/1.21/0.85 | (iii) 2.06/1.09/1.33 | (iv) 1.70/0.49/0.73
+    sans dépense à DR1                                             risque familial 2.77 % [2.50 ; 3.08]
+    sans dépense à DR1, Student                                    risque familial 2.64 % [2.37 ; 2.94]
+  nul global, p_rec = (0.0, 0.0) (3000 tirages)                  risque familial 2.53 % [2.03 ; 3.16] ; avec futilité 2.53 %
+      même chose, variante Student                               risque familial 2.33 % [1.85 ; 2.94] ; avec futilité 2.33 %
+      baisse d'information entre parutions : 0.00 % / 0.00 % / 0.00 % / 0.00 % ; t_k plafonné à 1 avant A3 : 0.00 % / 0.00 % / 0.00 % / 0.00 %
+  nul global, p_rec = (0.4, 0.4) (3000 tirages)                  risque familial 2.40 % [1.91 ; 3.01] ; avec futilité 2.37 %
+      même chose, variante Student                               risque familial 2.07 % [1.62 ; 2.64] ; avec futilité 2.03 %
+      baisse d'information entre parutions : 0.00 % / 0.00 % / 0.00 % / 0.00 % ; t_k plafonné à 1 avant A3 : 0.00 % / 0.00 % / 0.00 % / 0.00 %
+  (i)–(iii) à 2 × EMI, (iv) nul (3000 tirages)                   risque familial 3.20 % [2.63 ; 3.89] ; avec futilité 3.20 %
+  (i)–(iii) à 2 × EMI, (iv) nul (3000 tirages), Student          risque familial 3.13 % [2.57 ; 3.82] ; avec futilité 3.13 %
+  Tous les effets à l'EMI (3000 tirages), futilité appliquée :
+    (i  ) rejet à DR1 / DR2 / final : 3.4 % / 16.6 % / 60.2 % ; puissance 80.2 % ; futilité DR1 / DR2 : 0.0 % / 0.2 %
+    (ii ) rejet à DR1 / DR2 / final : 5.5 % / 24.6 % / 56.9 % ; puissance 87.0 % ; futilité DR1 / DR2 : 0.1 % / 1.2 %
+    (iii) rejet à DR1 / DR2 / final : 1.4 % / 6.7 % / 57.7 % ; puissance 65.7 % ; futilité DR1 / DR2 : 0.0 % / 0.1 %
+    (iv ) rejet à DR1 / DR2 / final : 1.5 % / 6.2 % / 62.4 % ; puissance 70.0 % ; futilité DR1 / DR2 : 0.0 % / 0.1 %
+    au moins un rejet : 98.9 %
+  Tous les effets à l'EMI (3000 tirages, Student), futilité appliquée :
+    (i  ) rejet à DR1 / DR2 / final : 2.8 % / 15.8 % / 61.3 % ; puissance 79.9 % ; futilité DR1 / DR2 : 0.0 % / 0.2 %
+    (ii ) rejet à DR1 / DR2 / final : 3.9 % / 23.6 % / 58.8 % ; puissance 86.3 % ; futilité DR1 / DR2 : 0.0 % / 1.2 %
+    (iii) rejet à DR1 / DR2 / final : 1.2 % / 6.1 % / 57.9 % ; puissance 65.2 % ; futilité DR1 / DR2 : 0.0 % / 0.1 %
+    (iv ) rejet à DR1 / DR2 / final : 0.9 % / 5.7 % / 62.7 % ; puissance 69.2 % ; futilité DR1 / DR2 : 0.0 % / 0.1 %
+    au moins un rejet : 98.8 %
