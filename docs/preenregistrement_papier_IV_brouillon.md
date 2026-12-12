@@ -1,6 +1,6 @@
 # Pré-enregistrement du papier IV — CG4 et cœurs Control4C dans DESI et GAMA
 
-**Brouillon v0.6 du 11 décembre 2026. Décisions des auteurs en attente avant dépôt.**
+**Brouillon v0.7 du 11 décembre 2026. Décisions des auteurs en attente avant dépôt.**
 
 À séparation projetée égale, les satellites des quartets compacts (CG4) diffèrent-ils de ceux des cœurs de groupes ordinaires (Control4C) ? DESI fournit le test principal. GAMA fournit une comparaison sur un parent spectroscopique très complet jusque dans les paires serrées. Les simulations de Córdoba doivent établir si les deux sélections distinguent aussi des environnements différents en trois dimensions. **À FIXER** signale un choix de Matthieu Tricottet et Gary Mamon avant le dépôt. [Discussions de conception](../contexte/brainstorm.md) · [Calcul séquentiel](../design/tour4_preenregistrement_plan.py) · [Effectifs DESI projetés](https://github.com/MatthieuTricottet/CG_3/blob/main/brainstorm/claude_tests/tour4_callen_desi.py) · [Calcul de puissance du test (iv)](../design/tour5_test_iv_puissance.txt)
 
@@ -61,18 +61,18 @@ Le tableau ci-dessous reprend la Table 6 de l'article III, retirée du manuscrit
 | (iii) Âgés × CG4 ($D_n4000\ge1{,}6$) | Ellipticité d'axes $1-b/a$ | 533 sat. (236 hôtes) | −0,084 [−0,189 ; +0,030] |
 | (iii) Âgés × CG4 ($D_n4000\ge1{,}6$) | Distorsion Tractor $\varepsilon$ | 533 sat. (236 hôtes) | −0,066 [−0,157 ; +0,033] |
 
-Ajustements. (i) : pentes en $\log\langle R_{ij}\rangle$ propres à chaque bras, $\log M_\star$, $z$, luminosité du quartet et $\log\sigma_4$ (23 tirages séparés pour la coupe binaire). (ii) : $\log\langle R_{ij}\rangle$, $\log N_{\rm elig}$ et $\log M_{180}$ sur $\langle R_{ij}\rangle\le450$ kpc, $N_{\rm elig}\ge5$. (iii) : formes Tractor libres avec $R_e\ge1{,}85$ kpc, pentes séparées pour satellites âgés et jeunes sur $\log\langle R_{ij}\rangle$, $\log M_\star$, $\log N_{\rm elig}$, $\log M_{180}$, $\log R_{\rm BGG}$, $z$ et $\log(\theta_{\rm nn}/\theta_G)$ (aucun tirage singulier). À pentes partagées entre âgés et jeunes, l'interaction (iii) vaut −0,025 ± 0,081 sur les mêmes satellites. La coupe binaire écarte 80 % des satellites de la fenêtre et 53 % des cœurs du domaine d'isolement, et élargit les intervalles de (i) et (ii) d'un facteur 5,1 et 3,2. Population et réponse changent toutes deux entre binaire et continu : la largeur des intervalles ne suffit pas à établir un gain de puissance pour un même effet.
+Ajustements. (i) : pentes en $\log\langle R_{ij}\rangle$ propres à chaque bras, $\log M_\star$, $z$, luminosité du quartet et $\log\sigma_4$ (23 tirages séparés pour la coupe binaire). (ii) : $\log\langle R_{ij}\rangle$, $\log N_{\rm elig}$ et $\log M_{180}$ sur $\langle R_{ij}\rangle\le450$ kpc, $N_{\rm elig}\ge5$. (iii) : formes Tractor libres avec $R_e\ge1{,}85$ kpc, pentes séparées pour satellites âgés et jeunes sur $\log\langle R_{ij}\rangle$, $\log M_\star$, $\log N_{\rm elig}$, $\log M_{180}$, $\log R_{\rm BGG}$, $z$ et $\log(\theta_{\rm nn}/\theta_G)$ (aucun tirage singulier). À pentes partagées entre âgés et jeunes, l'interaction (iii) vaut −0,025 ± 0,081 sur les mêmes satellites. La coupe binaire écarte 80 % des satellites de la fenêtre et 53 % des cœurs du domaine d'isolement, et élargit les intervalles de (i) et (ii) d'un facteur 5,1 et 3,2. Population et réponse changent toutes deux entre binaire et continu : la largeur des intervalles ne suffit pas à établir un gain de puissance pour un même effet. L'étalonnage [R4-2026-03](registre_analyses.md) donne la conversion entre les deux échelles. Sans étiquette, sur 2 038 satellites du parent, le `SFSM` moyen varie de κ = 0,30 [0,27 ; 0,32] point par point de fraction de galaxies précoces (classe GZ1), dans le tiers supérieur en z. κ décroît avec z.
 
 ## 3. Hypothèses et effets minimaux d'intérêt (EMI)
 
 | Test | Hypothèse alternative (unilatérale) | EMI | Justification de l'EMI |
 |---|---|---|---|
-| (i) | À compacité égale, la fraction de satellites lisses est plus élevée dans les CG4 que dans les cœurs `Control4C` | **+5 points** | Ordre de grandeur du résidu du papier II (+4 points). C'est aussi ce que donne un effet local de +10 points porté par la moitié des CG4 ($\Delta_{\rm obs}=f\,\Delta_{\rm local}$, premier tour du brainstorm) |
-| (ii) | Parmi les cœurs parents non isolés, la fraction de satellites lisses est plus élevée quand tous les voisins disqualifiants appartiennent à un autre halo que quand ils appartiennent tous au même halo | **+8 points** | Environ 60 % de l'estimation exploratoire SDSS |
+| (i) | À compacité égale, le score lisse moyen (`SFSM`) des satellites est plus élevé dans les CG4 que dans les cœurs `Control4C` | **+1,5 point de `SFSM`** | κ × 5 points de fraction de galaxies précoces, avec κ = 0,30 (R4-2026-03). Cinq points de fraction : ordre de grandeur du résidu du papier II (+4 points), et effet local de +10 points porté par la moitié des CG4 ($\Delta_{\rm obs}=f\,\Delta_{\rm local}$, premier tour du brainstorm) |
+| (ii) | Parmi les cœurs parents non isolés, le score lisse moyen des satellites est plus élevé quand tous les voisins disqualifiants appartiennent à un autre halo que quand ils appartiennent tous au même halo | **+2,4 points de `SFSM`** | κ × 8 points de fraction, avec κ = 0,30 (R4-2026-03). Huit points : environ 60 % de l'estimation exploratoire SDSS en GZ1 |
 | (iii) | L'écart d'ellipticité CG4 − `Control4C` est plus négatif (satellites plus ronds) chez les satellites âgés que chez les satellites jeunes | **−0,05** | Environ la moitié de l'estimation naïve SDSS, après correction de sélection |
 | (iv) | À séparation ⟨R_ij⟩ égale, l'activité des satellites baisse vers l'isobarycentre du cœur plus fortement dans les CG4 que dans les cœurs `Control4C` | **La moitié du gradient commun vers la BGG**, mesuré dans la fenêtre du SDSS dans la réponse retenue ([R-2026-27](registre_analyses.md), § 9). En $D_n4000$ : **0,074 par dex** (gradient commun de −0,147) | Un surcroît moitié moindre que le gradient établi des satellites vers la BGG aurait un sens physique. Ce choix ne dépend pas de l'amplitude de l'indice. |
 
-**À FIXER avant dépôt.** Pour (i) et (ii), choisir entre la proportion de satellites lisses parmi les classifications décisives et le score lisse moyen parmi les satellites mesurés. Pour (ii), la moyenne est d’abord calculée par cœur. Le tableau propose des EMI pour les réponses binaires. Une réponse continue demande une EMI en points de score moyen, son modèle et un nouveau calcul de puissance. Pour (iii), fixer l’EMI dans la convention d’ellipticité choisie. Pour (iv), retenu avec la réponse $D_n4000$ (journal, v0.6), l'EMI vaut 0,074 par dex (R-2026-27).
+**Réponse de (i) et (ii), décidée le 11 décembre 2026** (journal, v0.7) : le score lisse moyen `SFSM` parmi les satellites mesurés, et pour (ii) d'abord moyenné par cœur. La classe lisse ≥ 0,8 parmi les cas décisifs passe en définition secondaire (§ 10). **À FIXER avant dépôt.** Pour (iii), fixer l’EMI dans la convention d’ellipticité choisie. Pour (iv), retenu avec la réponse $D_n4000$ (journal, v0.6), l'EMI vaut 0,074 par dex (R-2026-27).
 
 ## 4. Données
 
@@ -85,7 +85,7 @@ Ajustements. (i) : pentes en $\log\langle R_{ij}\rangle$ propres à chaque bras,
 
 Les sélections Δm3-o et m3V5 imposent toutes deux trois magnitudes d’écart maximal à la galaxie la plus brillante (BGG), une brillance de surface observée $\mu_r\le26{,}33$ mag arcsec$^{-2}$ et un écart maximal de 500 km/s à la vitesse médiane. Elles incluent des triplets. Le § 5 définit le sous-échantillon de quartets. [Callen et al., table 2](https://arxiv.org/html/2612.04297v1#S3) · [Zandivarez et al., §§ 2–3](https://arxiv.org/html/2408.07031v1) · [Tables GAMA corrigées](https://doi.org/10.26093/cds/vizier.36910006)
 
-**Mesures communes.** Galaxy Zoo DESI fournit, pour les deux relevés, les fractions de votes prédites sur l’imagerie Legacy Surveys DR8 ($r<19$). Le score *smooth* mesure l’apparence lisse, compatible avec une elliptique ou une lenticulaire dont le disque est peu visible. La définition de la réponse (continue ou binaire) sera fixée une seule fois pour les deux relevés (§ 3). Les magnitudes absolues suivent $M=m-{\rm DM}-K$, sans correction d’évolution. Recalculer distances, luminosités et séparations dans la cosmologie des papiers I–II ($h=0{,}678$, $\Omega_m=0{,}308$, géométrie plate). **À FIXER** avant dépôt, la correction K (par défaut Chilingarian & Zolotukhin), les versions des fichiers, les colonnes et le raccord photométrique entre relevés. [Walmsley et al.](https://arxiv.org/abs/2309.11425)
+**Mesures communes.** Galaxy Zoo DESI fournit, pour les deux relevés, les fractions de votes prédites sur l’imagerie Legacy Surveys DR8 ($r<19$). Le score *smooth* mesure l’apparence lisse, compatible avec une elliptique ou une lenticulaire dont le disque est peu visible. La réponse de (i) et (ii) est le score *smooth* continu (`SFSM`), défini de la même façon dans les deux relevés (§ 3). Les magnitudes absolues suivent $M=m-{\rm DM}-K$, sans correction d’évolution. Recalculer distances, luminosités et séparations dans la cosmologie des papiers I–II ($h=0{,}678$, $\Omega_m=0{,}308$, géométrie plate). **À FIXER** avant dépôt, la correction K (par défaut Chilingarian & Zolotukhin), les versions des fichiers, les colonnes et le raccord photométrique entre relevés. [Walmsley et al.](https://arxiv.org/abs/2309.11425)
 
 **Mesures complémentaires DESI.** Formes Tractor de Legacy Surveys (`type`, `shape_r`, `shape_e1`, `shape_e2`, `fracflux_r`, DR9 ou DR10 à fixer), $D_n4000$ FastSpecFit et masses stellaires CIGALE de Zou et al. La fibre DESI de 1,5″ couvre 1,4 à 2,8 kpc de diamètre dans la tranche retenue, à comparer aux 1,6 à 2,7 kpc couverts par la fibre SDSS de 3″ pour 80 % des satellites de référence. GAMA fournit ici les appartenances, la géométrie et la comparaison morphologique. Le modèle d’activité du § 7 est celui de DESI.
 
@@ -114,8 +114,9 @@ Dans chaque relevé, reconstruire les cœurs avec le catalogue d’hôtes publi�
 
 | Variable | Définition |
 |---|---|
-| Classe lisse (i, ii) | « Lisse » si la fraction prédite *smooth* ≥ 0,8 ; « à structure » si la fraction *featured* ≥ 0,8 ; sinon incertaine et exclue. C'est l'analogue des drapeaux de GZ1 du papier II. **À FIXER :** seuils. |
-| Fraction lisse d'un cœur (ii) | Lisses / (lisses + à structure) parmi ses satellites classés ; cœurs avec au moins un satellite classé |
+| Réponse de (i) | `SFSM`, fraction de votes *smooth* prédite par GZ DESI, en points (×100), pour chaque satellite mesuré |
+| Score d'un cœur (ii) | Moyenne du `SFSM` de ses satellites mesurés ; cœurs avec au moins un satellite mesuré |
+| Classe lisse (définition secondaire, § 10) | « Lisse » si `SFSM` ≥ 0,8 ; « à structure » si la fraction *featured* ≥ 0,8 ; sinon incertaine et exclue. Analogue des drapeaux de GZ1 du papier II |
 | Ellipticité (iii) | $e=2\varepsilon/(1+\varepsilon)$, avec $\varepsilon=\sqrt{e_1^2+e_2^2}$ (Tractor) |
 | Classe d'activité (iii) | Q = 1 si $D_n4000\ge1{,}6$, Q = 0 sinon |
 | Réponse de (iv) | $D_n4000$ continu, mesuré dans une ouverture comparable au SDSS (§ 4). La log sSFR CIGALE (Zou et al.), globale mais tirée de modèles d'ajustement de la photométrie (SED) et mal contrainte chez les galaxies éteintes, passe en sensibilité (§ 10). Choix du 11 décembre 2026 (journal, v0.6). |
@@ -127,12 +128,12 @@ Dans chaque relevé, reconstruire les cœurs avec le catalogue d’hôtes publi�
 
 | Test | Modèle | Statistique | Erreurs |
 |---|---|---|---|
-| (i) | Régression logistique au niveau satellite, lisse contre à structure. Covariables du papier II : $\log M_\star$, z, luminosité du quartet, σ_v des quatre membres (même estimateur que le papier II), plus `N_tile`. Pentes en $\log\langle R_{ij}\rangle$ distinctes par bras. | Différence de probabilité prédite CG4 − `Control4C` à 150 kpc, moyennée sur les satellites CG4 de la fenêtre | Bootstrap des hôtes, 4 999 tirages |
-| (ii) | Moindres carrés au niveau cœur : `y ~ interne * externe + log R_ij + log N_élig + log M_h + N_tile` | Contraste « externe seul » − « interne seul » | HC3 |
+| (i) | Moindres carrés au niveau satellite : `SFSM ~ CG4 * log(R_ij/150 kpc) + log M★ + z + log L_quartet + log σ_v + N_tile`. Covariables du papier II (σ_v des quatre membres, même estimateur), plus `N_tile` ; pentes en $\log\langle R_{ij}\rangle$ distinctes par bras, centrées à 150 kpc | Coefficient `CG4` : différence de `SFSM` moyen CG4 − `Control4C` à 150 kpc | Bootstrap des hôtes, 4 999 tirages |
+| (ii) | Moindres carrés au niveau cœur, `y` = `SFSM` moyen du cœur : `y ~ interne * externe + log R_ij + log N_élig + log M_h + N_tile` | Contraste « externe seul » − « interne seul » | HC3 |
 | (iii) | Moindres carrés au niveau satellite : `e ~ Q * (CG4 + log R_ij + log M★ + log N_élig + log M_h + log R_BGG + z + log θ_nn + N_tile)`, toutes pentes libres selon Q | Coefficient `Q:CG4` | Groupées par hôte |
 | (iv) | Moindres carrés au niveau satellite : `D4 ~ CG4 * log R_cen + log R_ij + log M★ + log N_élig + log M_h + z + N_tile`, contrôles de R-2026-26 plus `N_tile`, sans $\log R_{\rm BGG}$ | Coefficient `CG4:log R_cen`, de signe inversé : $z>0$ quand le $D_n4000$ croît plus vite vers l'isobarycentre dans les CG4 | Groupées par hôte |
 
-Le tableau donne les modèles DESI proposés pour les réponses binaires de (i) et (ii). Si le continu est retenu, spécifier avant dépôt la régression du score satellite à 150 kpc pour (i) et celle du score moyen par cœur pour (ii), en gardant les hôtes comme unités indépendantes.
+Pour (i), le modèle linéaire reprend celui de la référence SDSS en `SFSM` (R-2026-18). Comme `SFSM` est borné entre 0 et 1, une régression logit fractionnaire, avec le même estimand moyenné sur les satellites CG4, sert d'analyse de sensibilité (§ 10). Les hôtes restent les unités indépendantes.
 
 Dans GAMA, décrire la réponse GZ DESI retenue dans la même fenêtre. Donner les effectifs de satellites et de cœurs par bras, les valeurs par cœur et la distribution de ⟨R_ij⟩. Estimer le contraste descriptif là où les séparations des deux bras se recouvrent, avec son incertitude entre hôtes. Le petit nombre de CG4 limite l’ajustement des covariables. Identifier les hôtes partagés avec DESI dans toute comparaison des estimations.
 
@@ -144,11 +145,11 @@ Chaque statistique est divisée par son erreur type pour donner $z_k$, orienté 
 
 **Analyses.** A1 sur DR1, A2 sur DR2, A3 sur le relevé final. À chaque analyse, l’information et la dépense de α sont calculées sur les hôtes DESI accumulés, avec les mesures de la version en cours. Les contrôles GAMA, les reconstructions avec les hôtes publiés et les simulations ont un statut descriptif.
 
-**Information.** $I_k=1/{\rm SE}_k^2$ et $t_k=\min(1,\,I_k/I_{\max})$. L'information maximale correspond à 80 % de puissance à l'EMI sous α/3 : SE cible de 1,55 point pour (i), 2,47 points pour (ii) et 0,0155 pour (iii). À A3, $t=1$ par convention : tout le α restant est dépensé.
+**Information.** $I_k=1/{\rm SE}_k^2$ et $t_k=\min(1,\,I_k/I_{\max})$. L'information maximale correspond à 80 % de puissance à l'EMI sous le poids initial de chaque test (0,3 / 0,3 / 0,3 / 0,1), avec la dépense HSD γ = −2 aux fractions prévues : SE cible de 0,45 point de `SFSM` pour (i), 0,72 point pour (ii), 0,0150 pour (iii) et 0,020 $D_n4000$ par dex pour (iv). Les deux premières viennent de [`tour6_kappa_sfsm`](../design/tour6_kappa_sfsm.txt) ; celles de (iii) et (iv) d'un calcul de conception à reprendre dans `tour5_test_iv_puissance` (cupcake jusque-là). Aux effectifs prévus, la SE finale attendue de (iv), 0,026, donne $t_k$ ≈ 0,10 / 0,26 / 0,57 : (iv) dépense peu d'α avant A3. À A3, $t=1$ par convention : tout le α restant est dépensé.
 
 **Dépense de α.** Fonction de Hwang–Shih–DeCani avec γ = −2, unilatérale, par test. Aux fractions prévues t = 0,17 / 0,45 / 1 et sous α/3, les frontières indicatives sont **z > 3,28 / 2,98 / 2,46**. Avec (iv) au poids 0,1, ses frontières sont z > 3,58 / 3,33 / 2,87 aux effectifs prévus. Les frontières réelles se calculent avec les $t_k$ observés. **À FIXER :** la famille de dépense. O'Brien–Fleming donnerait z > 6,29 / 3,76 / 2,40 : moins de puissance à DR2 (2 à 7 % contre 12 à 25 %), pour 1 à 2 points de puissance finale en plus.
 
-**Multiplicité.** Procédure de Holm graphique (Maurer & Bretz 2013), avec des poids initiaux égaux de 1/3, puis 0,3 / 0,3 / 0,3 / 0,1 avec (iv). Quand un test est rejeté à une analyse, son α se répartit à parts égales entre les tests restants, dont les frontières sont recalculées pour l'analyse en cours et les suivantes. **À FIXER :** les poids. Sans (iv), des poids 1/4, 1/4, 1/2 en faveur de (iii) font passer sa puissance finale de 56 à 64 %, au prix de 2 à 3 points sur (i) et (ii). Le poids 0,1 de (iv) coûte 1 à 2 points aux trois autres tests et lui laisse 47 % à l'EMI (cupcake, § 12). Avec un poids de 0,25, (iv) aurait 59 %. Avec un poids nul, (iv) ne serait testé qu'avec l'α recyclé d'un test rejeté. L'information cible de (iv) se fixe avec sa réponse.
+**Multiplicité.** Procédure de Holm graphique (Maurer & Bretz 2013), avec des poids initiaux égaux de 1/3, puis 0,3 / 0,3 / 0,3 / 0,1 avec (iv). Quand un test est rejeté à une analyse, son α se répartit à parts égales entre les tests restants, dont les frontières sont recalculées pour l'analyse en cours et les suivantes. **À FIXER :** les poids. Sans (iv), des poids 1/4, 1/4, 1/2 en faveur de (iii) font passer sa puissance finale de 56 à 64 %, au prix de 2 à 3 points sur (i) et (ii). Le poids 0,1 de (iv) coûte 1 à 2 points aux trois autres tests et lui laisse 47 % à l'EMI (cupcake, § 12). Avec un poids de 0,25, (iv) aurait 59 %. Avec un poids nul, (iv) ne serait testé qu'avec l'α recyclé d'un test rejeté.
 
 **Futilité, non contraignante.** À A1 et A2, si la puissance conditionnelle à l'EMI tombe sous 10 %, le test est déclaré arrêté pour futilité, et aucune conclusion confirmatoire n'en sera tirée ensuite :
 $${\rm PC}_k=\Phi\!\left(\frac{z_k\sqrt{t_k}+\theta(1-t_k)-c_K}{\sqrt{1-t_k}}\right),\qquad \theta=\frac{\rm EMI}{{\rm SE}_{\max}}.$$
@@ -205,7 +206,7 @@ Si les deux bras ont des distributions de distances 3D proches dans les simulati
 - Coupe en taille angulaire au lieu de physique ; modèles `REX` inclus avec e = 0.
 - Coupe BGG décalée de ±0,15 mag (correction d'évolution des papiers I–II).
 - (i) sans σ_v, et avec $\log N_{\rm élig}$ en plus.
-- Pour (i) et (ii), consigner au dépôt la définition morphologique secondaire une fois la réponse principale choisie.
+- Pour (i) et (ii), définition secondaire : classe lisse ≥ 0,8 parmi les cas décisifs, modèles binaires de la v0.6 (logistique pour (i), fraction lisse par cœur pour (ii)) ; et logit fractionnaire du `SFSM` pour (i).
 - CG4 identifiés avec $V_{\rm lim}=1\,000$ km/s, si l'algorithme est relancé.
 
 ## 11. Analyses secondaires et descriptives (non confirmatoires)
@@ -222,16 +223,16 @@ Deux prolongements possibles portent sur les disques peu visibles dans GAMA et s
 
 ## 12. Puissance attendue (indicative)
 
-Les projections ci-dessous correspondent aux réponses et aux EMI binaires initialement proposés pour (i) et (ii). Un changement de réponse exige de les recalculer. Effectifs supposés : 80, 200 et 440 CG4 dans la fenêtre pour DR1, DR2 et le relevé final ; 45, 112 et 250 cœurs « externe seul ». Le premier tour du brainstorm donnait au relevé final ×7 à ×14 le SDSS, soit 330 à 660 CG4 dans la fenêtre : la puissance finale peut s'écarter nettement du tableau dans les deux sens. Puissance cumulée à l'EMI avec la dépense HSD γ = −2 et des poids égaux :
+Pour (i) et (ii), les projections utilisent les erreurs types SDSS en `SFSM` (R-2026-18) et les EMI de R4-2026-03. La v0.6 employait pour le binaire l'erreur type de GZ1 : avec celle de GZ DESI ≥ 0,8, la puissance finale binaire serait de 15 % pour (i) et 38 % pour (ii). Effectifs supposés : 80, 200 et 440 CG4 dans la fenêtre pour DR1, DR2 et le relevé final ; 45, 112 et 250 cœurs « externe seul ». Le premier tour du brainstorm donnait au relevé final ×7 à ×14 le SDSS, soit 330 à 660 CG4 dans la fenêtre : la puissance finale peut s'écarter nettement du tableau dans les deux sens. Puissance cumulée à l'EMI avec la dépense HSD γ = −2 et des poids égaux :
 
 | Test | Effectif pour 80 % (une seule analyse, α/3) | A1 (DR1) | A2 (DR2) | A3 (final) |
 |---|---:|---:|---:|---:|
-| (i) +5 points | 485 CG4 | 3 % | 19 % | 74 % |
-| (ii) +8 points | 224 cœurs | 4 % | 25 % | 84 % |
+| (i) +1,5 point de `SFSM` | 947 CG4 | 1 % | 7 % | 41 % |
+| (ii) +2,4 points de `SFSM` | 622 cœurs | 1 % | 6 % | 35 % |
 | (iii) −0,05 | 682 CG4 | 2 % | 12 % | 56 % |
 | (iv) 0,074 $D_n4000$ par dex | 755 CG4 (α × 0,1) | 1 % | 8 % | 47 % |
 
-Les lignes (i) à (iii) supposent des poids de 1/3. Avec le poids 0,1 de (iv), leurs puissances finales deviennent 72, 83 et 55 %. L'erreur type de (iv) est extrapolée de R-2026-27 : 0,090 avec 38 CG4 au SDSS, soit 0,062, 0,039 et 0,026 aux trois analyses. Si l'effet vrai vaut la moitié de l'estimation SDSS (0,046), la puissance finale de (iv) n'est que de 14 % ; s'il la vaut entière (0,092), elle est de 74 %. Si la réponse retenue est la sSFR CIGALE, ces chiffres sont à refaire.
+Les lignes (i) à (iii) supposent des poids de 1/3. Avec le poids 0,1 de (iv), leurs puissances finales deviennent 39, 34 et 55 %. Pour (i) et (ii), κ entre 0,27 et 0,32 donne 31 à 45 % et 27 à 38 %. κ baisse avec z (0,37 à 0,32 d'un tiers de z à l'autre au SDSS) : à z DESI, ces puissances sont probablement optimistes (cupcake). Les erreurs types SDSS de (i) supposent 38 CG4, effectif de R-2026-27. L'erreur type de (iv) est extrapolée de R-2026-27 : 0,090 avec 38 CG4 au SDSS, soit 0,062, 0,039 et 0,026 aux trois analyses. Si l'effet vrai vaut la moitié de l'estimation SDSS (0,046), la puissance finale de (iv) n'est que de 14 % ; s'il la vaut entière (0,092), elle est de 74 %. Si la réponse retenue est la sSFR CIGALE, ces chiffres sont à refaire.
 
 A1 sert donc surtout à la futilité et à la calibration. Les tests (iii) et (iv) restent sous-dimensionnés si le relevé final n'apporte que 440 CG4. Ces projections concernent DESI avec les effectifs supposés ci-dessus. Les actualiser avec les comptages aveugles des membres exacts sous MAGGIE-L, avant toute consultation des réponses.
 
@@ -240,11 +241,11 @@ A1 sert donc surtout à la futilité et à la calibration. Les tests (iii) et (i
 | Décision | Défaut proposé |
 |---|---|
 | Lieu et mode d'horodatage | OSF sous embargo et courriel à Gary avec l'empreinte |
-| Réponses des tests (i) et (ii) | Choix ouvert entre classe lisse parmi les cas décisifs et score moyen `SFSM`. Fixer population, modèle et EMI avant dépôt (§§ 2, 3 et 7). |
-| EMI | +5 points, +8 points, −0,05 |
+| Réponses des tests (i) et (ii) | **Décidé le 11 décembre 2026 :** score moyen `SFSM` pour les deux tests, classe ≥ 0,8 en définition secondaire (journal, v0.7) |
+| EMI | +1,5 et +2,4 points de `SFSM` (κ = 0,30, R4-2026-03), −0,05. Puissance finale de (i) et (ii) inférieure à 50 % : EMI ou poids à revoir avec Gary |
 | Famille de dépense | Hwang–Shih–DeCani, γ = −2 |
 | Poids de Holm | 1/3 chacun sans (iv) ; 0,3 / 0,3 / 0,3 / 0,1 avec (iv) |
-| Seuils de la classe lisse | 0,8 |
+| Seuils de la classe lisse (définition secondaire) | 0,8 |
 | Versions des catalogues | À relever au téléchargement des tables de groupes |
 | Accord avec Córdoba | Relance de Δm3-o pour DR2 et le relevé final. Disponibilité de `fullMC`, `MCfc`, identifiants communs, coordonnées réelles et halos du même cône (§ 9). |
 | Test (iv) | **Décidé par Matthieu le 11 décembre 2026, accord de Gary attendu :** confirmatoire, poids initial 0,1. Puissance finale de 47 % à l'EMI, de 14 % si l'effet vaut la moitié de l'estimation SDSS (§ 12). Repli si Gary veut protéger (i)–(iii) : poids 0, test avec l'α recyclé seulement. |
@@ -264,3 +265,4 @@ A1 sert donc surtout à la futilité et à la calibration. Les tests (iii) et (i
 | v0.4 | 11 décembre 2026 | Codex | CG4 et Control4C dans DESI et GAMA avec MAGGIE-L, catalogues d’hôtes publiés en sensibilité. Décompte GAMA avant attribution des hôtes, étalonnage des pertes de voisins dans le recouvrement et mesure du contraste physique sur les simulations de Córdoba. |
 | v0.5 | 11 décembre 2026 | Claude | R-2026-27 exécutée : EMI de (iv) (0,074 en $D_n4000$ par dex) et erreur type, puissance recalculée (47 % au relevé final avec le poids 0,1). Le maintien de (iv) et sa réponse restent à décider ; toute décision sera prise après lecture de R-2026-27. |
 | v0.6 | 11 décembre 2026 | Claude | **Décision sur (iv), prise par Matthieu après lecture de R-2026-27, sous réserve de l'accord de Gary.** (iv) reste confirmatoire au poids initial 0,1, avec le $D_n4000$ continu pour réponse et la log sSFR CIGALE en sensibilité. Motifs : le poids 0,1 coûte 1 à 2 points de puissance à (i)–(iii) ; un test non déposé ne pourra plus devenir confirmatoire ; les hôtes MAGGIE-L ne dépendent plus du $D_n4000$ ; le $D_n4000$ a une ouverture physique proche entre SDSS et DESI et une référence SDSS inscrite. Le choix n'a pas été guidé par l'amplitude des indices : le $D_n4000$ donne l'écart le plus faible (rapport à l'écart-type 1,0 contre 1,7 en sSFR). Puissance attendue modeste (47 % à l'EMI, 14 % si l'effet vaut la moitié de l'estimation SDSS). Repli : poids 0. |
+| v0.7 | 11 décembre 2026 | Claude | **Réponse de (i) et (ii), décidée par Matthieu.** Score moyen `SFSM` à la place de la classe lisse ≥ 0,8, qui passe en définition secondaire. Ce choix a été fait avant la calibration de κ, après le constat que le seuil écarte 80 % des satellites, conditionne sur la netteté de l'image, et que la puissance binaire de la v0.6 reposait sur l'erreur type de GZ1 (15 % et 38 % avec celle de GZ DESI). Il a été confirmé pour (ii) après lecture de [R4-2026-03](registre_analyses.md) (κ = 0,30, au seuil d'égalité de puissance pour (ii) : 34 % contre 38 %). EMI 1,5 et 2,4 points de `SFSM`, modèles du § 7, SE cibles du § 8 recalculées avec l'inflation HSD (dont 0,020 pour (iv)), puissance du § 12. |
